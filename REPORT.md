@@ -1,6 +1,6 @@
 # Assignment 4: AutoML with a Genetic Algorithm and Bayesian Optimization
 
-**GitHub username:** [FILL IN] · **Repository:** [FILL IN] · **Link:** [FILL IN: https://github.com/<username>/<repository>]
+**GitHub username:** Wwwendyy · **Repository:** AutoML-GA-Bayesian-Optimization- · **Link:** https://github.com/Wwwendyy/AutoML-GA-Bayesian-Optimization-
 
 ## 0. Setup shared by both parts
 
@@ -107,7 +107,7 @@ The black box is the converged validation macro-F1 from Section 0. We use 5 rand
 
 ### 2.2 Progress output and final hyper-parameters
 
-The package's progress output, as saved in `results/bo/bo_progress_table.txt`, is shown below. The last column marks each new best value.
+The progress of the BO run is shown below. It is rebuilt from the package's result log (`optimizer.res`) and saved in `results/bo/bo_progress_table.txt`; the same values are printed to the console during the run. The last column marks each new best value.
 
 | Iter | Phase | Target (val F1) | log2B | act | B | Activation | Best so far |
 |---|---|---|---|---|---|---|---|
@@ -174,11 +174,9 @@ After the 5 random points, BO moved down to B = 50 and then to the lower edge B 
 | E18 | Does our BO set-up find a known optimum? | Synthetic landscape with its optimum at B = 64, tanh; 25 evaluations; 10 seeds | Found it 10 times out of 10; mean regret 0.0002 |
 | E22 | Is BO better than random search at equal cost, and is it robust to noise? | 25 evaluations, 10 seeds, without noise and with noise σ = 0.0035 (the real level from E21) | Without noise: regret 0.0002 vs 0.0019, optimum found 10/10 vs 6/10. With noise: regret 0.0042 vs 0.0029, 6/10 vs 6/10 |
 
-E22 is the most informative BO test. Without noise, BO is about 9 times better than random search. With noise of the size we actually measured, BO's advantage disappears, because the package returns the highest observed value, and that value is biased upward by noise. This motivates one of the follow-up experiments in Section 5.
+E22 is the most informative BO test. Without noise, BO is about 9 times better than random search. With noise of the size we actually measured, BO's advantage disappears, because the package returns the highest observed value, and that value is biased upward by noise.
 
 ## 3. Tests of the shared pipeline (data, model, black box)
-
-These tests underpin both parts: if any of them failed, neither search would be meaningful.
 
 | ID | Question | Method | Result |
 |---|---|---|---|
@@ -239,10 +237,10 @@ All code is in the repository; the README gives the full documentation. Put `tra
 
 ```
 pip install -r requirements.txt
-python validate.py --data_dir data   # 22 validation experiments, PASS/FAIL with numbers
-python ga.py --data_dir data         # Part 1 -> results/ga/
-python bo.py --data_dir data         # Part 2 -> results/bo/ (incl. progress table)
-python compare.py                    # GA vs BO -> results/
+python validate.py --data_dir data  # 22 experiments
+python ga.py --data_dir data        # Part 1 -> results/ga/
+python bo.py --data_dir data        # Part 2 -> results/bo/
+python compare.py                   # GA vs BO -> results/
 ```
 
-To run only some experiments, add `--only` followed by their IDs, for example `python validate.py --only E09 E21`; the results are merged into `results/validation/validation_results.json`. Every experiment prints what it checks, the numbers it measured and PASS or FAIL; Sections 1.5, 2.5 and 3 describe each one. All runs use seed 0 and are deterministic on a given machine.
+Add `--only E09 E21` to run a subset. Each experiment prints what it checks, its numbers and PASS/FAIL (described in Sections 1.5, 2.5 and 3). All runs use seed 0.
