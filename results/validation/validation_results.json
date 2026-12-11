@@ -1,0 +1,423 @@
+{
+  "E01": {
+    "title": "Back-prop gradients match finite differences",
+    "passed": true,
+    "max_relative_error": {
+      "relu": 1.33e-09,
+      "sigmoid": 2.23e-09,
+      "tanh": 1.53e-09
+    },
+    "threshold": 1e-06,
+    "seconds": 0.05
+  },
+  "E02": {
+    "title": "Macro-F1 equals sklearn on 300 random cases; degenerate cases handled",
+    "passed": true,
+    "max_abs_diff_vs_sklearn": 3.3306690738754696e-16,
+    "degenerate_cases": {
+      "perfect": 1.0,
+      "all_predicted_class0": 0.0182,
+      "single_sample": 1.0,
+      "empty": 0.0
+    },
+    "seconds": 1.81
+  },
+  "E03": {
+    "title": "Train/val split disjoint, 80/20 and stratified",
+    "passed": true,
+    "val_fraction": 0.2,
+    "max_class_proportion_deviation": 0.00019,
+    "tiny_class_edge_case_ok": true,
+    "note": "test arrays are only passed to final_train_and_test(); ga.py/bo.py never call predict on them before the search ends",
+    "seconds": 0.02
+  },
+  "E04": {
+    "title": "Every chromosome decodes into the legal box; repair is unbiased",
+    "passed": true,
+    "B_range": [
+      16,
+      1024
+    ],
+    "distinct_B_values": 582,
+    "invalid_codes_repaired": 1024,
+    "repair_counts": [
+      9995.0,
+      10096.0,
+      9909.0
+    ],
+    "chi_square_uniform": 1.75,
+    "chi2_crit_p0_001": 13.8,
+    "seconds": 1.14
+  },
+  "E05": {
+    "title": "Roulette frequencies match fitness proportions",
+    "passed": true,
+    "expected": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.0
+    ],
+    "empirical": [
+      0.1018,
+      0.1975,
+      0.3012,
+      0.3996,
+      0.0
+    ],
+    "max_abs_error": 0.0025,
+    "zero_fitness_selected": 0,
+    "degenerate": {
+      "all_zero": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "all_equal_window": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "with_nan": [
+        0.0,
+        1.0
+      ]
+    },
+    "seconds": 1.39
+  },
+  "E06": {
+    "title": "One-point crossover conserves genes; cut in 1..L-1; pc=0 copies parents",
+    "passed": true,
+    "genes_conserved": true,
+    "cut_range": [
+      1,
+      11
+    ],
+    "distinct_cuts": 11,
+    "pc0_returns_copies": true,
+    "seconds": 0.14
+  },
+  "E07": {
+    "title": "Age-based replacement: lifespan bounded by ceil(N/k), oldest die first",
+    "passed": true,
+    "runs": [
+      {
+        "N": 10,
+        "n_offspring": 4,
+        "lifespans": [
+          1,
+          2,
+          3
+        ],
+        "expected_max": 3,
+        "max_age_seen": 2
+      },
+      {
+        "N": 10,
+        "n_offspring": 1,
+        "lifespans": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "expected_max": 10,
+        "max_age_seen": 9
+      },
+      {
+        "N": 10,
+        "n_offspring": 10,
+        "lifespans": [
+          1
+        ],
+        "expected_max": 1,
+        "max_age_seen": 0
+      },
+      {
+        "N": 7,
+        "n_offspring": 3,
+        "lifespans": [
+          1,
+          2,
+          3
+        ],
+        "expected_max": 3,
+        "max_age_seen": 2
+      }
+    ],
+    "tie_break_example": "ages [3,1,3,0], fitness [.99,.1,.2,.3], replace 1 -> index 2 (oldest, less fit)",
+    "seconds": 0.1
+  },
+  "E08": {
+    "title": "With pc=0 and pm=0 the GA can only copy existing genomes",
+    "passed": true,
+    "initial_unique": 8,
+    "unique_ever_seen": 8,
+    "seconds": 0.01
+  },
+  "E09": {
+    "title": "GA converges toward the known optimum (B=64, tanh); blind-selection GA does not",
+    "passed": true,
+    "budget": "pop 10, 10 generations, 4 offspring/gen = 50 fitness calls (20 seeds)",
+    "GA": {
+      "final_pop_mean_fitness": 0.9245,
+      "mean_regret_of_last_gen_best": 0.00135,
+      "hit_rate(|log2B-6|<=0.3 & tanh)": "15/20",
+      "share_of_final_pop_near_optimum": 0.355
+    },
+    "GA_blind": {
+      "final_pop_mean_fitness": 0.8466,
+      "mean_regret_of_last_gen_best": 0.02909,
+      "hit_rate(|log2B-6|<=0.3 & tanh)": "4/20",
+      "share_of_final_pop_near_optimum": 0.055
+    },
+    "random_search_same_calls": {
+      "mean_best_regret": 0.0013,
+      "hit_rate": "15/20"
+    },
+    "note": "in a space this small (3 x 582 points) random search with 50 calls is a strong baseline",
+    "seconds": 0.54
+  },
+  "E10": {
+    "title": "Windowed roulette gives stronger selection pressure for compressed F1 values",
+    "passed": true,
+    "mean_population_avg_improvement": {
+      "none": 0.04145,
+      "window": 0.08961
+    },
+    "explanation": "raw F1 values lie in a narrow band (e.g. 0.75-0.95), so raw roulette is almost uniform",
+    "seconds": 0.36
+  },
+  "E11": {
+    "title": "Measured: how often age-based replacement loses the current best",
+    "passed": true,
+    "generations_where_max_dropped": "22/200 (11.0%)",
+    "interpretation": "non-zero is EXPECTED: age-based survival has no elitism; this is why the max-fitness curve is not monotone, and why we also log best-ever in the cache",
+    "seconds": 0.18
+  },
+  "E12": {
+    "title": "Shuffled training labels -> chance-level validation F1 (no leakage)",
+    "passed": true,
+    "real_labels_val_f1": 0.8835,
+    "shuffled_labels_val_f1": 0.0792,
+    "chance_level": "about 0.10 for 10 balanced classes",
+    "seconds": 2.89
+  },
+  "E13": {
+    "title": "Network can memorise 200 samples (train F1 -> ~1)",
+    "passed": true,
+    "final_train_f1": 1.0,
+    "epochs": 150,
+    "seconds": 2.44
+  },
+  "E14": {
+    "title": "Same (B, act, seed) -> identical F1; cache hit returns it without retraining",
+    "passed": true,
+    "first": 0.7941644512110281,
+    "cached": 0.7941644512110281,
+    "fresh_evaluator": 0.7941644512110281,
+    "unique_trainings": 1,
+    "seconds": 0.77
+  },
+  "E15": {
+    "title": "Small B (more updates/epoch) learns faster per epoch at fixed lr",
+    "passed": true,
+    "per_B": {
+      "16": {
+        "updates_per_epoch": 476,
+        "val_f1_after_1_epoch": 0.8339,
+        "train_loss": 1.1897
+      },
+      "64": {
+        "updates_per_epoch": 119,
+        "val_f1_after_1_epoch": 0.7104,
+        "train_loss": 2.0035
+      },
+      "256": {
+        "updates_per_epoch": 30,
+        "val_f1_after_1_epoch": 0.3242,
+        "train_loss": 2.2605
+      },
+      "1024": {
+        "updates_per_epoch": 8,
+        "val_f1_after_1_epoch": 0.0911,
+        "train_loss": 2.315
+      }
+    },
+    "seconds": 0.65
+  },
+  "E16": {
+    "title": "Divergence, B > n and out-of-range B are handled",
+    "passed": true,
+    "huge_lr": {
+      "diverged": false,
+      "returned_f1": 0.0214
+    },
+    "B1024_on_100_samples": "trained as one full batch per epoch",
+    "out_of_range_rejected": 2,
+    "seconds": 0.11
+  },
+  "E17": {
+    "title": "BO continuous -> discrete decoding at every boundary",
+    "passed": true,
+    "decoded": {
+      "(4.0, 0.0)": [
+        16,
+        "relu"
+      ],
+      "(10.0, 3.0)": [
+        1024,
+        "tanh"
+      ],
+      "(6.0, 0.999)": [
+        64,
+        "relu"
+      ],
+      "(6.0, 1.0)": [
+        64,
+        "sigmoid"
+      ],
+      "(6.0, 2.0)": [
+        64,
+        "tanh"
+      ],
+      "(3.9, -0.1)": [
+        16,
+        "relu"
+      ],
+      "(10.2, 3.5)": [
+        1024,
+        "tanh"
+      ]
+    },
+    "seconds": 0.0
+  },
+  "E18": {
+    "title": "BO finds the known optimum (B~64, tanh) within 25 evaluations",
+    "passed": true,
+    "hit_rate": "10/10",
+    "mean_regret": 0.00022,
+    "seconds": 16.25
+  },
+  "E19": {
+    "title": "Black box is measured at convergence (early stopping triggers before max_epochs)",
+    "passed": true,
+    "max_epochs": 300,
+    "patience": 10,
+    "runs": {
+      "B=16,relu": {
+        "epochs_run": 52,
+        "best_epoch": 42,
+        "best_val_f1": 0.9553,
+        "gain_in_last_patience_epochs": 0.0,
+        "stopped_by_early_stopping": true
+      },
+      "B=1024,relu": {
+        "epochs_run": 201,
+        "best_epoch": 191,
+        "best_val_f1": 0.8987,
+        "gain_in_last_patience_epochs": 0.0,
+        "stopped_by_early_stopping": true
+      },
+      "B=1024,sigmoid": {
+        "epochs_run": 291,
+        "best_epoch": 281,
+        "best_val_f1": 0.8467,
+        "gain_in_last_patience_epochs": 0.0,
+        "stopped_by_early_stopping": true
+      },
+      "B=16,sigmoid": {
+        "epochs_run": 141,
+        "best_epoch": 131,
+        "best_val_f1": 0.9481,
+        "gain_in_last_patience_epochs": 1e-05,
+        "stopped_by_early_stopping": true
+      }
+    },
+    "why": "with max_epochs=40 most large-B runs were cut off while still improving, which biases the search toward small B (more updates per epoch)",
+    "seconds": 126.9
+  },
+  "E20": {
+    "title": "Inverting the white-background FEMNIST images is necessary for SGD to train well",
+    "passed": true,
+    "results": {
+      "raw (background=1)": {
+        "mean_pixel": 0.961,
+        "val_f1_10_epochs": 0.4154
+      },
+      "inverted (background=0)": {
+        "mean_pixel": 0.039,
+        "val_f1_10_epochs": 0.8835
+      }
+    },
+    "seconds": 2.95
+  },
+  "E21": {
+    "title": "Seed-to-seed noise of the black box vs. differences between top configurations",
+    "passed": true,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "per_config": {
+      "B=21,relu": {
+        "mean": 0.9534,
+        "std": 0.0036,
+        "min": 0.9471,
+        "max": 0.9563
+      },
+      "B=36,relu": {
+        "mean": 0.9505,
+        "std": 0.0043,
+        "min": 0.9445,
+        "max": 0.9548
+      },
+      "B=16,relu": {
+        "mean": 0.9558,
+        "std": 0.0039,
+        "min": 0.9514,
+        "max": 0.9616
+      },
+      "B=16,tanh": {
+        "mean": 0.9528,
+        "std": 0.0035,
+        "min": 0.9494,
+        "max": 0.9581
+      }
+    },
+    "pooled_std": 0.0038,
+    "max_difference_between_config_means": 0.0053,
+    "conclusion": "top configurations are statistically indistinguishable (difference < 2 x noise std)",
+    "seconds": 326.55
+  },
+  "E22": {
+    "title": "BO beats random search at equal budget (25 evaluations); robustness to noise",
+    "passed": true,
+    "results": {
+      "noise_std=0.0": {
+        "BO_mean_true_regret": 0.00022,
+        "RS_mean_true_regret": 0.00194,
+        "BO_hit_rate": "10/10",
+        "RS_hit_rate": "6/10"
+      },
+      "noise_std=0.0035": {
+        "BO_mean_true_regret": 0.00416,
+        "RS_mean_true_regret": 0.00286,
+        "BO_hit_rate": "6/10",
+        "RS_hit_rate": "6/10"
+      }
+    },
+    "note": "regret is measured on the noiseless function at the point each method finally returns; noise_std ~ the seed-to-seed spread of real validation F1 (see E21)",
+    "seconds": 36.67
+  }
+}
